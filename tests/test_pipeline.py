@@ -247,7 +247,7 @@ class TestAudit:
 class TestStructuralValidation:
     def test_duplicate_row_ids_are_refused(self, pipeline: Pipeline) -> None:
         frame = build_frame()
-        frame.loc[1, "row_id"] = frame.loc[0, "row_id"]
+        frame.at[1, "row_id"] = str(frame.at[0, "row_id"])
         with pytest.raises(ProcessingError) as exc_info:
             pipeline.process(PandasSource(frame, name="demo_smoke").load())
         assert "duplicate" in str(exc_info.value)
