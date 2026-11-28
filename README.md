@@ -1,11 +1,35 @@
-# Databricks PII Reduction Accelerator
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/hero-dark.webp">
+    <img src="docs/brand/hero-light.webp" alt="PII reduction for Databricks text columns. Beside an illustration of ticket cards under a magnifying lens, a before-and-after example: in 'Please email James Whitfield at maria.rossi@example.net about ticket INC00100000', the name and the email become PERSON and EMAIL tokens while the ticket id is kept; in a chat transcript the timestamp and speaker label are kept while the name and phone number become tokens." width="100%">
+  </picture>
+</p>
 
-[![CI](https://github.com/soulipaco/pii-reduction/actions/workflows/ci.yml/badge.svg)](https://github.com/soulipaco/pii-reduction/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-informational.svg)](LICENSE)
-[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](pyproject.toml)
-[![Decision records](https://img.shields.io/badge/ADRs-36-success.svg)](docs/adr/README.md)
+<h1 align="center">Databricks PII Reduction Accelerator</h1>
+
+<h3 align="center">Takes the names, emails and phone numbers out of free-text columns, and nothing else.</h3>
+<p align="center"><em>Every number it publishes is a test that fails if the number gets worse.</em></p>
+
+<p align="center"><a href="#see-it-work-in-two-minutes"><b>Run it in two minutes</b></a> &nbsp;·&nbsp; <a href="docs/22_EVIDENCE.md"><b>Check what was actually executed</b></a></p>
+
+<p align="center">
+  <a href="https://github.com/soulipaco/pii-reduction/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/soulipaco/pii-reduction/ci.yml?branch=main&style=flat-square&label=CI&labelColor=1e2a32" alt="CI status"></a>
+  <a href="https://github.com/soulipaco/pii-reduction/releases"><img src="https://img.shields.io/github/v/release/soulipaco/pii-reduction?style=flat-square&labelColor=1e2a32&color=2f7d6d" alt="Latest release"></a>
+  <a href="configs/benchmark_gates.yaml"><img src="https://img.shields.io/badge/regression_gates-56-2f7d6d?style=flat-square&labelColor=1e2a32" alt="56 regression gates"></a>
+  <a href="docs/adr/README.md"><img src="https://img.shields.io/badge/decision_records-36-2f7d6d?style=flat-square&labelColor=1e2a32" alt="36 decision records"></a>
+  <a href="pyproject.toml"><img src="https://img.shields.io/badge/Python-3.11+-2f7d6d?style=flat-square&logo=python&logoColor=white&labelColor=1e2a32" alt="Python 3.11+"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-2f7d6d?style=flat-square&labelColor=1e2a32" alt="MIT licence"></a>
+</p>
 
 > An open-source, multilingual, provider-agnostic accelerator for detecting, redacting, pseudonymizing, and benchmarking personally identifiable information (PII) in known free-text columns, locally and on Databricks.
+
+<table>
+  <tr>
+    <td width="33%" valign="top"><b>Executed</b><br><sub>Driver-path parity on a real Azure Databricks workspace. The service hosted as a Databricks App and driven over HTTPS. 56 gates over three corpora and both provider chains.</sub></td>
+    <td width="34%" valign="top"><b>Not executed, and it says so</b><br><sub>The distributed <code>mapInPandas</code> path is shipped and has never run. <code>ADDRESS</code> is in the taxonomy and nothing detects it. Greek PERSON recall is published as <code>0.500</code>, not rounded up.</sub></td>
+    <td width="33%" valign="top"><b>Not claimed</b><br><sub>Not an estate scanner: it reduces PII in the columns you name. No compliance outcome and no guaranteed anonymization.</sub></td>
+  </tr>
+</table>
 
 <!-- "discovering" was deliberately removed from this line (session 9): the system
      detects entities inside columns the operator names — it has no estate or
@@ -163,6 +187,14 @@ does check the lock is current, so it cannot quietly go stale.
 
 ## How it fits together
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/how-it-works-dark.svg">
+  <img src="docs/img/how-it-works-light.svg" alt="How a cell is reduced. A source column goes to the parser, which splits each cell into structure and content. Structure (timestamps, speaker labels, headers) bypasses every detector and is preserved untouched. Content goes through language resolution, detection (deterministic plus NER, routed per language), reconciliation and reduction (redact, mask or pseudonymize). Reconstruction rebuilds the cell byte-exact outside the reduced spans and writes the reduced column beside the original, plus an audit table and run metrics that hold metadata only. 56 regression gates score every output over three corpora." width="100%">
+</picture>
+
+<details>
+<summary>The same flow as a Mermaid chart</summary>
+
 ```mermaid
 flowchart TD
   SRC["CSV · Parquet · Unity Catalog table or volume"] --> PARSE
@@ -182,6 +214,8 @@ flowchart TD
   RECON --> AUD["audit table + run metrics<br/>metadata only, never text"]
   OUT --> EVAL["evaluation: 56 gates over three corpora"]
 ```
+
+</details>
 
 **The parser boundary is the load-bearing part.** A provider is only ever handed the
 segments the parser marked processable, so a timestamp cannot be damaged and a speaker
@@ -361,6 +395,11 @@ generated API reference is at `/docs`.
 
 **The panel shows configuration and run metadata, never text** — because no endpoint
 returns any (ADR-0026).
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/results-dark.svg">
+  <img src="docs/img/results-light.svg" alt="Adding Presidio NER to the deterministic chain, measured on the committed synthetic corpus of 102 documents and 180 entities: strict F1 rises from 0.723 to 0.910, clean documents from 0.161 to 0.871, the leakage rate falls from 0.433 to 0.067, and over-redaction stays at 0.000 for both." width="88%">
+</picture>
 
 | metric | `deterministic_only` | `deterministic_presidio` |
 |---|---|---|
@@ -704,6 +743,19 @@ The project should also avoid pretending that every identifier is PII. Entity sc
 - **A four-minute walkthrough script, with what not to claim:** `docs/24_WALKTHROUGH_SCRIPT.md`
 - **What shipped, in one page, for someone arriving cold:** `CHANGELOG.md`
 - **Decision records:** `docs/adr/`
+
+## The stack
+
+| | Its part here |
+|---|---|
+| ![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white) | The engine, the CLI (`pii-reduction`) and every gate. The core imports no model, no provider and no Spark. |
+| ![Presidio](https://img.shields.io/badge/Presidio-NER_chain-1e2a32?style=flat-square) ![spaCy](https://img.shields.io/badge/spaCy-models-09A3D5?style=flat-square&logo=spacy&logoColor=white) | The NER chain that finds names, routed per language. Optional extra (`presidio`). |
+| ![Databricks](https://img.shields.io/badge/Databricks-Connect_·_Apps-FF3621?style=flat-square&logo=databricks&logoColor=white) | The deployment target: Unity Catalog tables in and out, Databricks Connect on the driver path, the service hosted as an App. |
+| ![FastAPI](https://img.shields.io/badge/FastAPI-service-009688?style=flat-square&logo=fastapi&logoColor=white) | The HTTP API and the control panel: metadata in and out, never text. |
+| ![pandas](https://img.shields.io/badge/pandas-local_runs-150458?style=flat-square&logo=pandas&logoColor=white) | Local sources and outputs (CSV, Parquet), the development and evaluation surface. |
+| ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-CI-2088FF?style=flat-square&logo=githubactions&logoColor=white) | 23 model-free gates and the default test tier on every push, Linux and Windows; the 33 model gates nightly. |
+
+The README's figures are drawn by [`docs/brand/build.py`](docs/brand/build.py) from `configs/benchmark_gates.yaml`, so they cannot drift from the gates. The hero's illustration was drawn by an image model (through Codex) and holds no text; every word and number in it is set in code.
 
 ## License
 

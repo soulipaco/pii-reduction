@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 388" width="880" height="388" role="img" aria-label="Benchmark results for the two provider chains">
+<rect width="880" height="388" rx="14" fill="#ffffff" stroke="#d9d4c7"/>
+<text x="32" y="44" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#1e2a32">Adding NER: what changes</text>
+<text x="32" y="70" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13.5" fill="#5b6670">Locked regression gates on the committed synthetic corpus: 102 documents, 180 entities, English, German and Greek</text>
+<g font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" fill="#1e2a32"><rect x="518" y="28" width="12" height="12" rx="3" fill="#9aa3ab"/><text x="536" y="39">deterministic only</text><rect x="672" y="28" width="12" height="12" rx="3" fill="#2f7d6d"/><text x="690" y="39">+ Presidio NER</text></g>
+<text x="32" y="112" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#1e2a32">Strict F1</text><text x="32" y="132" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6670">higher is better</text>
+<rect x="250" y="98" width="520" height="16" rx="4" fill="#d9d4c7" opacity="0.45"/>
+<rect x="250" y="98" width="376.0" height="16" rx="4" fill="#9aa3ab"/>
+<text x="784" y="111" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="14" fill="#1e2a32">0.723</text>
+<rect x="250" y="120" width="520" height="16" rx="4" fill="#d9d4c7" opacity="0.45"/>
+<rect x="250" y="120" width="473.2" height="16" rx="4" fill="#2f7d6d"/>
+<text x="784" y="133" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="14" fill="#1e2a32">0.910</text>
+<text x="32" y="176" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#1e2a32">Clean documents</text><text x="32" y="196" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6670">no full PII value survives · higher is better</text>
+<rect x="250" y="162" width="520" height="16" rx="4" fill="#d9d4c7" opacity="0.45"/>
+<rect x="250" y="162" width="83.7" height="16" rx="4" fill="#9aa3ab"/>
+<text x="784" y="175" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="14" fill="#1e2a32">0.161</text>
+<rect x="250" y="184" width="520" height="16" rx="4" fill="#d9d4c7" opacity="0.45"/>
+<rect x="250" y="184" width="452.9" height="16" rx="4" fill="#2f7d6d"/>
+<text x="784" y="197" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="14" fill="#1e2a32">0.871</text>
+<text x="32" y="240" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#1e2a32">Leakage rate</text><text x="32" y="260" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6670">PII values surviving whole · lower is better</text>
+<rect x="250" y="226" width="520" height="16" rx="4" fill="#d9d4c7" opacity="0.45"/>
+<rect x="250" y="226" width="225.2" height="16" rx="4" fill="#9aa3ab"/>
+<text x="784" y="239" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="14" fill="#1e2a32">0.433</text>
+<rect x="250" y="248" width="520" height="16" rx="4" fill="#d9d4c7" opacity="0.45"/>
+<rect x="250" y="248" width="34.8" height="16" rx="4" fill="#2f7d6d"/>
+<text x="784" y="261" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="14" fill="#1e2a32">0.067</text>
+<text x="32" y="304" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#1e2a32">Over-redaction</text><text x="32" y="324" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6670">protected non-PII tokens changed · lower is better</text>
+<rect x="250" y="290" width="520" height="16" rx="4" fill="#d9d4c7" opacity="0.45"/>
+<text x="784" y="303" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="14" fill="#1e2a32">0.000</text>
+<rect x="250" y="312" width="520" height="16" rx="4" fill="#d9d4c7" opacity="0.45"/>
+<text x="784" y="325" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="14" fill="#1e2a32">0.000</text>
+<text x="32" y="372" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" fill="#5b6670">Source: configs/benchmark_gates.yaml. CI fails if any of these numbers gets worse.</text>
+</svg>

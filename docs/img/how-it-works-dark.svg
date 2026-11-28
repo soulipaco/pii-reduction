@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-label="How a cell is reduced: the parser splits structure from content; only content reaches the detectors; the cell is rebuilt byte-exact outside the reduced spans">
+<rect width="1200" height="400" rx="16" fill="#0d1117"/>
+<rect x="24" y="160" width="146" height="92" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<text x="97.0" y="188" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#e6edf3">Source column</text>
+<text x="97.0" y="210" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa7b4">CSV · Parquet</text>
+<text x="97.0" y="227" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa7b4">Unity Catalog</text>
+<rect x="192" y="160" width="146" height="92" rx="12" fill="#161b22" stroke="#6ea8d8" stroke-width="1.5"/>
+<text x="265.0" y="188" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#6ea8d8">Parser</text>
+<text x="265.0" y="210" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa7b4">splits each cell into</text>
+<text x="265.0" y="227" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa7b4">structure and content</text>
+<rect x="360" y="160" width="146" height="92" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<text x="433.0" y="188" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#e6edf3">Language</text>
+<text x="433.0" y="210" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa7b4">resolved from the</text>
+<text x="433.0" y="227" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa7b4">content only</text>
+<rect x="528" y="160" width="146" height="92" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<text x="601.0" y="188" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#e6edf3">Detect</text>
+<text x="601.0" y="210" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa7b4">deterministic + NER,</text>
+<text x="601.0" y="227" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa7b4">routed per language</text>
+<rect x="696" y="160" width="146" height="92" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<text x="769.0" y="188" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#e6edf3">Reconcile</text>
+<text x="769.0" y="210" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa7b4">overlaps, thresholds,</text>
+<text x="769.0" y="227" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa7b4">identifier guard</text>
+<rect x="864" y="160" width="146" height="92" rx="12" fill="#173b34" stroke="#3fa08c" stroke-width="1.5"/>
+<text x="937.0" y="188" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#3fa08c">Reduce</text>
+<text x="937.0" y="210" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa7b4">redact · mask ·</text>
+<text x="937.0" y="227" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa7b4">pseudonymize</text>
+<path d="M170,206.0 L188,206.0" stroke="#9aa7b4" stroke-width="1.8" fill="none"/>
+<path d="M188,206.0 l-8,-5 l0,10 z" fill="#9aa7b4"/>
+<path d="M338,206.0 L356,206.0" stroke="#9aa7b4" stroke-width="1.8" fill="none"/>
+<path d="M356,206.0 l-8,-5 l0,10 z" fill="#9aa7b4"/>
+<path d="M506,206.0 L524,206.0" stroke="#9aa7b4" stroke-width="1.8" fill="none"/>
+<path d="M524,206.0 l-8,-5 l0,10 z" fill="#9aa7b4"/>
+<path d="M674,206.0 L692,206.0" stroke="#9aa7b4" stroke-width="1.8" fill="none"/>
+<path d="M692,206.0 l-8,-5 l0,10 z" fill="#9aa7b4"/>
+<path d="M842,206.0 L860,206.0" stroke="#9aa7b4" stroke-width="1.8" fill="none"/>
+<path d="M860,206.0 l-8,-5 l0,10 z" fill="#9aa7b4"/>
+<rect x="1032" y="160" width="144" height="92" rx="12" fill="#161b22" stroke="#e6edf3" stroke-width="1.5"/>
+<text x="1104.0" y="188" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#e6edf3">Reconstruct</text>
+<text x="1104.0" y="210" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa7b4">byte-exact outside</text>
+<text x="1104.0" y="227" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa7b4">the reduced spans</text>
+<path d="M1010,206.0 L1028,206.0" stroke="#9aa7b4" stroke-width="1.8" fill="none"/>
+<path d="M1028,206.0 l-8,-5 l0,10 z" fill="#9aa7b4"/>
+<rect x="192" y="34" width="818" height="60" rx="12" fill="#16293a" stroke="#6ea8d8" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="601.0" y="61" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#6ea8d8">Structure is never shown to a detector</text>
+<text x="601.0" y="81" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa7b4">timestamps · speaker labels · headers: preserved untouched</text>
+<path d="M265.0,158 L265.0,98" stroke="#6ea8d8" stroke-width="1.8" fill="none"/>
+<path d="M265.0,98 l-5,8 l10,0 z" fill="#6ea8d8"/>
+<path d="M1010,64 L1104.0,64 L1104.0,156" stroke="#6ea8d8" stroke-width="1.8" fill="none"/>
+<path d="M1104.0,156 l-5,-8 l10,0 z" fill="#6ea8d8"/>
+<path d="M1104.0,252 L1104.0,294" stroke="#9aa7b4" stroke-width="1.8" fill="none"/>
+<path d="M800.0,294 L1058.0,294" stroke="#9aa7b4" stroke-width="1.8" fill="none"/>
+<path d="M1058.0,294 L1058.0,314" stroke="#9aa7b4" stroke-width="1.8" fill="none"/>
+<path d="M1058.0,314 l-5,-8 l10,0 z" fill="#9aa7b4"/>
+<rect x="940" y="318" width="236" height="58" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.5"/><text x="956" y="342" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#e6edf3">Reduced column</text><text x="956" y="362" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa7b4">written beside the original</text>
+<path d="M800.0,294 L800.0,314" stroke="#9aa7b4" stroke-width="1.8" fill="none"/>
+<path d="M800.0,314 l-5,-8 l10,0 z" fill="#9aa7b4"/>
+<rect x="682" y="318" width="236" height="58" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.5"/><text x="698" y="342" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#e6edf3">Audit + run metrics</text><text x="698" y="362" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa7b4">metadata only, never text</text>
+<rect x="24" y="318" width="482" height="58" rx="10" fill="#173b34"/><text x="40" y="342" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#3fa08c">56 regression gates</text><text x="40" y="362" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa7b4">score every output, over three corpora, in CI</text>
+</svg>
