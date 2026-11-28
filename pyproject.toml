@@ -139,6 +139,11 @@ strict = true
 plugins = ["pydantic.mypy"]
 warn_unreachable = true
 show_error_codes = true
+# pyarrow 24 began shipping `py.typed` while leaving functions such as
+# `pyarrow.dataset.dataset` unannotated, so strict mode's no-untyped-call fired on
+# `sources/local.py` with no change to this code. Calls into pyarrow may be untyped;
+# every other strict check stays on. On an older pyarrow this is a no-op.
+untyped_calls_exclude = ["pyarrow"]
 
 [[tool.mypy.overrides]]
 module = ["yaml", "yaml.*"]
